@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEILL GERALD C. DE ROSAS — Personal Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sakura-js@1.1.1/dist/sakura.min.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <style>
+    :root {
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Orbitron', sans-serif;
+      --glass-bg: rgba(24, 24, 27, 0.58);
+      --glass-bg-strong: rgba(18, 18, 21, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-border-hover: rgba(255, 255, 255, 0.28);
+      --glass-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.65);
+      --sakura-red: #dc2626;
+      --sakura-crimson: #991b1b;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      
+      background:
+        linear-gradient(rgba(9, 9, 11, 0.55), rgba(9, 9, 11, 0.65)),
+        url('sakuraa.png') center center / cover no-repeat fixed;
+      background-attachment: fixed;
+    }
+
+    h1, h2, h3, .font-serif-title {
+      font-family: var(--font-serif);
+      letter-spacing: 0.04em;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(90px);
+      z-index: -2;
+      opacity: 0.45;
+      pointer-events: none;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      background: rgba(255, 255, 255, 0.09);
+      top: -90px;
+      left: -90px;
+    }
+
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      background: rgba(220, 38, 38, 0.14);
+      bottom: -110px;
+      right: -70px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 320px;
+      height: 320px;
+      background: rgba(255, 255, 255, 0.06);
+      top: 45%;
+      left: 55%;
+      animation-delay: -10s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -25px) scale(1.06); }
+      100% { transform: translate(-20px, 20px) scale(0.96); }
+    }
+
+    .glass-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 1.5rem;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    .glass-card::before,
+    .glass-nav::before,
+    .glass-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.16),
+        rgba(220, 38, 38, 0.08) 40%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 1;
+    }
+
+    .glass-card:hover::before,
+    .glass-nav:hover::before,
+    .glass-pill:hover::before {
+      opacity: 1;
+    }
+
+    .glass-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .glass-card:hover {
+      background: rgba(32, 32, 36, 0.68);
+      border-color: var(--glass-border-hover);
+      box-shadow: 0 16px 48px 0 rgba(0, 0, 0, 0.8);
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-5px);
+    }
+
+    .glass-nav {
+      background: rgba(18, 18, 22, 0.42);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-nav:hover {
+      background: rgba(24, 24, 29, 0.52);
+      border-bottom-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .glass-pill {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 9999px;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+      transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .glass-pill:hover {
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .glass-input {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 1rem;
+      color: #ffffff;
+      transition: all 0.25s ease;
+    }
+
+    .glass-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14);
+    }
+
+    .mono-photo {
+      filter: grayscale(100%) contrast(1.08);
+      transition: filter 0.5s ease, transform 0.5s ease;
+    }
+
+    .group:hover .mono-photo,
+    .mono-photo:hover {
+      filter: grayscale(20%) contrast(1.05);
+    }
+
+    #sakura-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+      overflow: hidden;
+    }
+
+    .sakura {
+      background: linear-gradient(120deg, rgba(239, 68, 68, 0.92), rgba(153, 27, 27, 0.88)) !important;
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.45) !important;
+    }
+
+    .custom-sakura-petal {
+      position: absolute;
+      top: -30px;
+      background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.88;
+      pointer-events: none;
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.5);
+      animation: fallSakura linear infinite;
+    }
+
+    @keyframes fallSakura {
+      0% {
+        transform: translateY(-20px) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.9;
+      }
+      50% {
+        transform: translateY(50vh) translateX(35px) rotate(180deg);
+      }
+      90% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(105vh) translateX(-25px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .eq-bar {
+      width: 3px;
+      background: linear-gradient(to top, #dc2626, #ffffff);
+      border-radius: 999px;
+      height: 5px;
+      transition: height 0.2s ease;
+    }
+
+    .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite alternate; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.5s ease-in-out infinite alternate 0.2s; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.8s ease-in-out infinite alternate 0.1s; }
+    .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.6s ease-in-out infinite alternate 0.3s; }
+
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 18px; }
+    }
+
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #dc2626;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-red-600 selection:text-white">
+
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+
+  <div id="sakura-container" aria-hidden="true"></div>
+
+  <header class="glass-nav fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <span class="w-9 h-9 rounded-full bg-white text-black flex items-center justify-center shadow-md group-hover:bg-red-600 group-hover:text-white transition-colors">
+            <i class="fa-solid fa-user"></i>
+          </span>
+          <span id="nav-brand-name" class="font-serif-title font-bold text-lg sm:text-xl text-white tracking-wide"></span>
+        </a>
+
+        <nav class="hidden xl:flex items-center gap-1 text-sm font-medium text-zinc-300">
+          <a href="#home" class="nav-link px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition">Home</a>
+          <a href="#about" class="nav-link px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition">About Me</a>
+          <a href="#hobbies" class="nav-link px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition">Hobbies</a>
+          <a href="#memories" class="nav-link px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition">Memories</a>
+          <a href="#achievements" class="nav-link px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition">Achievements</a>
+          <a href="#skills" class="nav-link px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition">Skills</a>
+          <a href="#dreams" class="nav-link px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition">Dreams</a>
+          <a href="#gallery" class="nav-link px-3 py-2 rounded-full hover:bg-white/10 hover:text-white transition">Gallery</a>
+          <a href="#contact" class="ml-1 px-4 py-2 rounded-full bg-white text-black font-semibold shadow-sm hover:bg-red-600 hover:text-white transition">Contact</a>
+        </nav>
+
+        <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu" class="xl:hidden p-2.5 rounded-xl glass-pill text-zinc-200 hover:text-white focus:outline-none">
+          <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden xl:hidden px-4 pb-5 pt-2 border-t border-white/10 bg-zinc-950/95 backdrop-blur-xl">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm font-medium text-zinc-300">
+        <a href="#home" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 hover:text-white transition flex items-center gap-2"><i class="fa-solid fa-house text-red-500"></i> Home</a>
+        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 hover:text-white transition flex items-center gap-2"><i class="fa-solid fa-user text-red-500"></i> About Me</a>
+        <a href="#hobbies" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 hover:text-white transition flex items-center gap-2"><i class="fa-solid fa-heart text-red-500"></i> Hobbies</a>
+        <a href="#memories" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 hover:text-white transition flex items-center gap-2"><i class="fa-solid fa-camera-retro text-red-500"></i> Memories</a>
+        <a href="#achievements" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 hover:text-white transition flex items-center gap-2"><i class="fa-solid fa-trophy text-red-500"></i> Achievements</a>
+        <a href="#skills" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 hover:text-white transition flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-red-500"></i> Skills</a>
+        <a href="#dreams" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 hover:text-white transition flex items-center gap-2"><i class="fa-solid fa-star text-red-500"></i> Dreams</a>
+        <a href="#gallery" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10 hover:text-white transition flex items-center gap-2"><i class="fa-solid fa-images text-red-500"></i> Gallery</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white text-black font-semibold flex items-center gap-2"><i class="fa-solid fa-paper-plane"></i> Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-32 space-y-20 sm:space-y-28 relative z-10">
+
+    <section id="home" class="min-h-[82vh] flex items-center pt-4">
+      <div class="glass-card w-full p-6 sm:p-10 md:p-14 relative overflow-hidden">
+        
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-red-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          <div class="lg:col-span-7 space-y-5 text-center lg:text-left order-2 lg:order-1">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 glass-pill text-xs sm:text-sm font-semibold text-zinc-200 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+              <span id="hero-badge"></span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+              Hi, I'm <br class="hidden sm:inline" />
+              <span id="hero-name" class="bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">Neill Gerald C. De Rosas</span>
+            </h1>
+
+            <p id="hero-tagline" class="text-lg sm:text-xl font-medium text-zinc-300"></p>
+
+            <p id="hero-welcome-msg" class="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0"></p>
+
+            <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
+              <a href="#about" class="px-6 py-3.5 rounded-full bg-white text-black font-semibold shadow-lg hover:bg-red-600 hover:text-white hover:-translate-y-0.5 transition flex items-center gap-2">
+                <span>Explore My Story</span>
+                <i class="fa-solid fa-arrow-down text-sm"></i>
+              </a>
+              <a href="#contact" class="px-6 py-3.5 rounded-full glass-pill font-semibold text-white hover:bg-white/20 transition flex items-center gap-2">
+                <i class="fa-regular fa-envelope text-red-500"></i>
+                <span>Connect With Me</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+            <div class="relative group">
+              
+              <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-white/40 via-zinc-500/20 to-red-600/40 opacity-75 blur-lg group-hover:opacity-100 transition duration-500"></div>
+              <div class="relative w-56 h-56 sm:w-72 sm:h-72 rounded-full p-2.5 glass-card">
+                <img
+                  id="hero-profile-img"
+                  src=""
+                  alt="Profile Picture"
+                  onerror="this.src='default-profile.png';"
+                  class="w-full h-full object-cover rounded-full shadow-inner mono-photo"
+                />
+              </div>
+              
+              <div class="absolute -bottom-2 right-2 sm:right-4 glass-pill !bg-zinc-950/90 px-4 py-2 shadow-md flex items-center gap-2 text-xs sm:text-sm font-semibold text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>
+                <span id="hero-status-pill"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="reveal-section scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-red-500">01 • Get To Know Me</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">About Me</h2>
+      </div>
+
+      <div class="glass-card p-6 sm:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-3.5">
+              <h3 class="font-bold text-lg text-white flex items-center gap-2">
+                <i class="fa-solid fa-id-card text-red-500"></i> Quick Facts
+              </h3>
+              <ul id="about-quick-facts" class="space-y-3 text-sm sm:text-base text-zinc-300">
+                
+              </ul>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10">
+              <h3 class="font-bold text-lg text-white mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-sparkles text-red-500"></i> Core Values & Personality
+              </h3>
+              <div id="about-values-tags" class="flex flex-wrap gap-2">
+                
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-5">
+            <h3 id="about-headline" class="text-2xl font-bold text-white"></h3>
+            <div id="about-paragraphs" class="space-y-4 text-zinc-300 leading-relaxed text-base">
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hobbies" class="reveal-section scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-red-500">02 • What Brings Me Joy</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">My Hobbies & Interests</h2>
+        <p class="text-zinc-400 mt-2 text-sm sm:text-base">Activities, pastimes, music, movies, and games I love in my free time.</p>
+      </div>
+
+      <div id="hobbies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+      </div>
+
+      <div id="favorites-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+        
+      </div>
+    </section>
+
+    <section id="memories" class="reveal-section scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-red-500">03 • Cherished Chapters</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">My Unforgettable Memories</h2>
+        <p class="text-zinc-400 mt-2 text-sm sm:text-base">Moments that shaped who I am today and will forever stay in my heart.</p>
+      </div>
+
+      <div id="memories-list" class="space-y-8">
+        
+      </div>
+    </section>
+
+    <section id="achievements" class="reveal-section scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-red-500">04 • Proud Milestones</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">My Achievements</h2>
+        <p class="text-zinc-400 mt-2 text-sm sm:text-base">Academic honors, awards, competitions, and personal accomplishments I'm proud of.</p>
+      </div>
+
+      <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+      </div>
+    </section>
+
+    <section id="skills" class="reveal-section scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-red-500">05 • Capabilities & Strengths</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">My Skills & Talents</h2>
+        <p class="text-zinc-400 mt-2 text-sm sm:text-base">Technical skills, personal strengths, and creative talents I've cultivated.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <div class="glass-card p-6 sm:p-8">
+          <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-white/10 text-white flex items-center justify-center border border-white/15"><i class="fa-solid fa-laptop-code"></i></span>
+            Technical & Digital Skills
+          </h3>
+          <div id="technical-skills-list" class="space-y-5">
+            
+          </div>
+        </div>
+
+        <div class="glass-card p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-white/10 text-red-500 flex items-center justify-center border border-white/15"><i class="fa-solid fa-palette"></i></span>
+              Personal Skills & Creative Talents
+            </h3>
+            <div id="talents-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dreams" class="reveal-section scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-red-500">06 • Looking Ahead</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">My Dreams & Future Goals</h2>
+        <p class="text-zinc-400 mt-2 text-sm sm:text-base">Where I'm headed, my dream career, and my roadmap for the next five years.</p>
+      </div>
+
+      <div class="glass-card p-6 sm:p-10 space-y-8">
+        
+        <div class="p-6 rounded-2xl bg-white/[0.05] border border-white/15 flex flex-col md:flex-row items-center gap-6">
+          <div class="w-16 h-16 rounded-2xl bg-white text-black flex items-center justify-center text-2xl shrink-0 shadow-md">
+            <i class="fa-solid fa-rocket"></i>
+          </div>
+          <div class="text-center md:text-left">
+            <span class="text-xs font-bold uppercase tracking-wider text-red-500">My Dream Career</span>
+            <h3 id="dream-career-title" class="text-2xl font-bold text-white mt-0.5"></h3>
+            <p id="dream-career-desc" class="text-zinc-300 mt-1 text-sm sm:text-base"></p>
+          </div>
+        </div>
+
+        <div id="goals-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="reveal-section scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-red-500">07 • Visual Diary</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Photo Gallery</h2>
+        <p class="text-zinc-400 mt-2 text-sm sm:text-base">Snapshots of family, friends, school life, travels, and everyday joy. Click any photo to enlarge.</p>
+      </div>
+
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
+        
+      </div>
+    </section>
+
+    <section id="contact" class="reveal-section scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-red-500">08 • Say Hello</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Contact & Connect With Me</h2>
+        <p class="text-zinc-400 mt-2 text-sm sm:text-base">Find me on my social channels below.</p>
+      </div>
+
+      <div class="glass-card p-6 sm:p-10 max-w-2xl mx-auto text-center">
+        <h3 class="text-xl font-bold text-white">Let's Stay Connected</h3>
+        <p class="text-zinc-400 text-sm mt-1 mb-6">Reach out via Gmail, phone, or any of my 4 social media accounts below.</p>
+        <div id="contact-info-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6 text-left">
+        </div>
+        <div id="social-links-list" class="flex flex-wrap items-center justify-center gap-4">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="glass-nav py-6 text-center text-sm text-zinc-400 relative z-10">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© <span id="footer-year">2026</span> <strong id="footer-name" class="text-white"></strong>.</p>
+      <a href="#home" class="text-zinc-200 hover:text-red-500 font-semibold flex items-center gap-1.5 transition">
+        <span>Back to top</span>
+        <i class="fa-solid fa-arrow-up text-xs"></i>
+      </a>
+    </div>
+  </footer>
+
+  <div id="music-widget" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-2">
+    
+    <div id="music-prompt-pill" class="glass-pill !bg-zinc-900/90 px-3.5 py-1.5 text-xs font-medium text-zinc-200 shadow-lg flex items-center gap-2 cursor-pointer border-white/20">
+      <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+      <span>Click anywhere or press Play for music</span>
+    </div>
+
+    <div class="glass-card !bg-zinc-950/85 !rounded-full px-3.5 py-2.5 flex items-center gap-3 shadow-2xl border border-white/20">
+      
+      <button id="music-toggle-btn" aria-label="Play or Pause Background Music" title="Play / Pause Music" class="w-10 h-10 rounded-full bg-white text-black hover:bg-red-600 hover:text-white flex items-center justify-center shadow-md hover:scale-105 transition shrink-0">
+        <i id="music-play-icon" class="fa-solid fa-play text-sm ml-0.5"></i>
+      </button>
+
+      <div class="max-w-[140px] sm:max-w-[185px] overflow-hidden">
+        <p id="music-song-title" class="text-xs sm:text-sm font-bold text-white truncate"></p>
+        <p id="music-status-text" class="text-[11px] text-zinc-400 truncate"></p>
+      </div>
+
+      <div id="music-equalizer" class="flex items-end gap-0.5 h-5 px-1" aria-hidden="true">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+
+      <button id="music-mute-btn" aria-label="Mute or Unmute" title="Mute / Unmute" class="w-8 h-8 rounded-full hover:bg-white/15 text-zinc-300 hover:text-white flex items-center justify-center transition">
+        <i id="music-mute-icon" class="fa-solid fa-volume-high text-xs"></i>
+      </button>
+    </div>
+
+    <audio id="bg-audio-element" loop preload="auto"></audio>
+  </div>
+
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="relative max-w-3xl w-full glass-card !bg-zinc-900/95 p-3 sm:p-4 shadow-2xl border-white/20">
+      <button id="lightbox-close" aria-label="Close Image Preview" class="absolute -top-4 -right-4 w-10 h-10 rounded-full bg-white text-black shadow-lg flex items-center justify-center hover:bg-red-600 hover:text-white transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Enlarged Gallery Photo" class="w-full max-h-[75vh] object-contain rounded-xl bg-black" />
+      <p id="lightbox-caption" class="text-center text-zinc-200 font-medium mt-3 text-sm sm:text-base"></p>
+    </div>
+  </div>
+
+  <div id="toast-notification" class="fixed top-24 right-4 z-50 transform translate-x-[150%] transition-transform duration-300 glass-card !bg-zinc-900/95 px-5 py-3.5 shadow-2xl border-l-4 border-red-600 flex items-center gap-3 max-w-sm">
+    <i class="fa-solid fa-circle-check text-red-500 text-xl"></i>
+    <div>
+      <p id="toast-title" class="text-sm font-bold text-white"></p>
+      <p id="toast-desc" class="text-xs text-zinc-300"></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sakura-js@1.1.1/dist/sakura.min.js"></script>
+
+  <script>
+    
+    const PORTFOLIO_DATA = {
+
+      music: {
+        songTitle: "I Wanna Be Yours (INSTRUMENTALS)",
+        artistName: "Arctic Monkeys",
+        audioUrl: "Arctic Monkeys - I Wanna Be Yours Instrumental (Best part looped).mp3"
+      },
+
+      home: {
+        brandName: "NEILL'S PORTFOLIO",
+        badgeText: "Welcome To My Personal Portfolio",
+        fullName: "NEILL GERALD C. DE ROSAS",
+        tagline:  "Student • Aspiring Developer • Yearner",
+        welcomeMessage:
+          "Hello and welcome! Hi, I’m Neill. Welcome to my personal portfolio. Here you’ll find a mix of who I am, the things I create, and the creative projects that keep me going, from tech and graphic design to music and photography. Scroll through and get to know me..",
+        profilePicture:
+          "PROFILE.PNG",
+        statusPill: "Heads Up Always!"
+      },
+
+      about: {
+        headline:
+          "A curious Student who finds beauty in everyday moments, creativity, and meaningful connections.",
+        paragraphs: [
+          "Hi! I'm Neill, a passionate learner who loves blending creativity with problem-solving. Growing up, I was always fascinated by how art, technology, and storytelling can bring people together.",
+          "Whether I'm working on a school project, exploring a new place with friends, I strive to live with empathy, gratitude, and determination.",
+          "I believe that every small step forward counts, and I'm excited to keep learning, growing, and sharing positivity wherever life takes me."
+        ],
+        quickFacts: [
+          { icon: "fa-cake-candles", label: "Age", value: "19 Years Old" },
+          { icon: "fa-location-dot", label: "Hometown", value: "Lucena City / Quezon" },
+          { icon: "fa-graduation-cap", label: "Education", value: "BS Information Technology " },
+          { icon: "fa-language", label: "Languages", value: "English, Filipino" }
+        ],
+        valuesAndPersonality: [
+          "Empathetic",
+          "Optimistic",
+          "Creative Thinker",
+          "Joyful",
+          "Team Player",
+          "Curious Learner",
+          "Adaptable",
+          "Volunteer-Minded"
+        ]
+      },
+
+      hobbies: [
+        {
+          title: "Photography & Videography",
+          icon: "fa-camera",
+          description:
+            "Capturing golden hour skies, candid smiles, and documenting life's little chapters in my life.",
+          image:
+            "photography.jpg"
+        },
+        {
+          title: "Traditional Drawing & Graphic Design",
+          icon: "fa-pen-nib",
+          description:
+            "Sketching pastel characters and designing aesthetic, user-friendly interfaces during quiet afternoons.",
+          image:
+            "editort.png"
+        },
+        {
+          title: "Music & Playing Instruments",
+          icon: "fa-guitar",
+          description:
+            "Playing bass and guitar, making music, and performing live—music is my creative outlet away from the keyboard.",
+          image:
+            "guitar.png"
+        }
+      ],
+      favorites: [
+        { category: "Favorite Songs", icon: "fa-music", value: "Famous Last Words-MCR, Sunsetz-CAS & I Walk This Earth All by Myself-EKKSTACY" },
+        { category: "Favorite Movies", icon: "fa-film", value: "Spider-Man: Across the Spider-Verse, Spider-Man: No Way Home & Your Name" },
+        { category: "Favorite Sports", icon: "fa-person-running", value: "Basketball, Morning Jogging" },
+        { category: "Favorite Games", icon: "fa-gamepad", value: "Minecraft, NBA 2K & Mobile Legends" }
+      ],
+
+      memories: [
+        {
+          title: "Appointed as Documentation Head in SYSTEM",
+          date: "SY 2025–2026 • Quezon National High School",
+          tag: "Leadership & Milestones",
+          image:
+            "appoint.jpg",
+          story:
+            "Stepping up from behind the lens to lead the Documentation and Publication Committee was nerve-wracking at first, but capturing our org’s biggest events and leading a creative team made every deadline worth it.",
+          meaning:
+            "Why it's meaningful: It proved that others trusted my creative vision and taught me that true leadership is about empowering a team to preserve a community's best moments."
+        },
+        {
+          title: "My Day One's",
+          date: "SY 2022–2023 • Quezon National High School",
+          tag: "Friendship & Roots",
+          image:
+            "friends.jpg",
+          story:
+            "What started as random classroom conversations and shared laughs during breaks quickly turned into an unbreakable bond that carried us through every high school milestone.",
+          meaning:
+            "Why it's meaningful: It reminded me that the best friendships aren't planned, they're built through everyday moments with the people who stick by your side no matter how much life changes."
+        },
+        {
+          title: "Graduating from Senior High School with High Honors",
+          date: "2026 • Quezon National High School",
+          tag: "Academic Milestones & Pride",
+          image:
+            "graduate.jpg",
+          story:
+            "Walking across the stage to receive my STEM diploma after years of late-night study sessions, research defenses, and org commitments felt surreal—a rewarding culmination of every challenge overcome.",
+          meaning:
+            "Why it's meaningful: It validated years of consistency and perseverance, closing a defining chapter while proving I was ready to take on whatever comes next."
+        }
+      ],
+
+      achievements: [
+        {
+          title: "PHIL MATHGUAGE NATIONAL COMPETITION",
+          year: "2024 – 2025",
+          icon: "fa-award",
+          description:
+            "Numerical Ability-GOLD -- Speed Math-GOLD -- Analytical Ability-SILVER -- Verbal Ability-BRONZE."
+        },
+        {
+          title: "COMPLETED THE INCIDENT COMMAND SYSTEM (ICS) EXCLUSIVE COURSE",
+          year: "2026",
+          icon: "fa-certificate",
+          description:
+            "Completed specialized Incident Command System training at Quezon PDRRMO, mastering emergency management structures, radio communication, and field coordination."
+        },
+        {
+          title: "STEM STRAND/ SYSTEM ORG DOCUMENTATION HEAD",
+          year: "2025-2026",
+          icon: "fa-camera",
+          description:
+            "Directed event photography, videography, and official visual documentation for major STEM strand and organization milestones."
+        },
+        {
+          title: "GRADUATED WITH HIGH HONORS IN SHS",
+          year: "2026",
+          icon: "fa-medal",
+          description:
+            "Completed the Senior High School STEM strand with High Honors at Quezon National High School, demonstrating consistent academic excellence and dedication."
+        }
+      ],
+
+      technicalSkills: [
+        { name: "Programming & Web Developing", level: 60 },
+        { name: "Videography and Photography", level: 95 },
+        { name: "Graphic Design & Photo Editing", level: 90 },
+        { name: "Public Speaking & Presentation", level: 70 }
+      ],
+      talents: [
+        {
+          name: "Digital Art & Graphic Design",
+          icon: "fa-laptop",
+          desc: "Creating logos, apparel mockups, and publication layouts with a clean aesthetic."
+        },
+        {
+          name: "Drawing & Sketching",
+          icon: "fa-pencil-ruler",
+          desc: "Translating imagination onto paper through detailed traditional pencil sketches and freehand illustrations"
+        },
+        {
+          name: "Bass Guitar & Acoustic/Electric Guitar",
+          icon: "fa-guitar",
+          desc: "Blending low-end rhythm and expressive guitar melodies across at home, live jams and performances."
+        },
+        {
+          name: "Leadership & Empathy",
+          icon: "fa-hands-holding-circle",
+          desc: "Balancing decisive organization leadership with supportive, approachable teamwork that empowers peers."
+        }
+      ],
+
+      dreams: {
+        careerTitle: "Creative Front-End Developer & UI/UX Designer",
+        careerDescription:
+          "I dream of building joyful, accessible, and human-centered digital experiences that make technology feel warm, intuitive, and inspiring for people around the world.",
+        goals: [
+          {
+            title: "Short-Term Goals (This Year)",
+            icon: "fa-seedling",
+            color: "text-pink-600",
+            items: [
+              "Graduate with honors and build a strong portfolio of real-world projects.",
+              "Complete an internship at a creative tech studio or design agency.",
+              "Master modern JavaScript frameworks and web accessibility standards."
+            ]
+          },
+          {
+            title: "Long-Term Goals",
+            icon: "fa-mountain-sun",
+            color: "text-purple-600",
+            items: [
+              "Become a Senior Product Designer / Front-End Engineer leading impactful products.",
+              "Mentor aspiring young creatives and students entering the tech industry.",
+              "Give back to my family and community through educational scholarships."
+            ]
+          },
+          {
+            title: "My 5-Year Vision",
+            icon: "fa-binoculars",
+            color: "text-rose-600",
+            items: [
+              "Working remotely or internationally with a collaborative, purpose-driven team.",
+              "Traveling to Japan during peak cherry blossom season with my family.",
+              "Launching my own independent stationery and digital template studio."
+            ]
+          },
+          {
+            title: "How I Plan to Achieve Them",
+            icon: "fa-compass",
+            color: "text-indigo-600",
+            items: [
+              "Practicing my craft consistently through daily learning and side projects.",
+              "Seeking feedback from mentors and staying adaptable to new technologies.",
+              "Balancing hard work with mindfulness, gratitude, and healthy habits."
+            ]
+          }
+        ]
+      },
+
+      gallery: [
+        {
+          url: "mcr.png",
+          caption: "MCR Concert"
+        },
+        {
+          url: "friends.jpg",
+          caption: "Day One's"
+        },
+        {
+          url: "COA.png",
+          caption: "Coalition"
+        },
+        {
+          url: "ROWPOR.jpg",
+          caption: "Rowpor"
+        },
+        {
+          url: "BSIT 1B.jpg",
+          caption: "1B"
+        },
+        {
+          url: "family.png",
+          caption: "Family"
+        },
+        {
+          url: "couz.jpg",
+          caption: "Cousins"
+        },
+        {
+          url: "duty.png",
+          caption: "Volunteering"
+        },
+        {
+          url: "ICS EXCLUSIVE COURSE.JPG",
+          caption: "Ics Exclusive Course"
+        },
+        {
+          url: "p4.jpg",
+          caption: "JSDRRM"
+        },
+        {
+          url: "system.JPG",
+          caption: "SYSTEM"
+        },
+        {
+          url: "p3.jpg",
+          caption: "Documentation Committee"
+        },
+        {
+          url: "aurafarm.JPG",
+          caption: "SYSTEM"
+        },
+        {
+          url: "ropa.png",
+          caption: "OG4"
+        },
+        {
+          url: "tweezers.jpg",
+          caption: "TWEEZERS"
+        },
+        {
+          url: "band.jpg",
+          caption: "WNNB"
+        },
+        {
+          url: "guitar.png",
+          caption: "Aurafarm"
+        },
+
+      ],
+
+      contact: {
+        email: "neillderosas@gmail.com",
+        phone: "+63 951 241 2881",
+        location: "Lucena City, Quezon, Philippines",
+        socials: [
+          { name: "Instagram", icon: "fa-brands fa-instagram", url: "https://www.instagram.com/neillderosas/", color: "hover:text-pink-600" },
+          { name: "Facebook", icon: "fa-brands fa-facebook", url: "https://www.facebook.com/niellgerald.derosas", color: "hover:text-blue-600" },
+          { name: "GitHub", icon: "fa-brands fa-github", url: "https://github.com/Neji143", color: "hover:text-gray-900" },
+          { name: "TikTok", icon: "fa-brands fa-tiktok", url: "https://www.tiktok.com/@notmasenwkwkwk", color: "hover:text-rose-600" }
+        ]
+      }
+    };
+
+    function renderPortfolio() {
+      const d = PORTFOLIO_DATA;
+
+      document.title = `${d.home.fullName} — Personal Portfolio`;
+      document.getElementById("nav-brand-name").textContent = d.home.brandName;
+      document.getElementById("footer-name").textContent = d.home.fullName;
+      document.getElementById("footer-year").textContent = new Date().getFullYear();
+
+      document.getElementById("hero-badge").textContent = d.home.badgeText;
+      document.getElementById("hero-name").textContent = d.home.fullName;
+      document.getElementById("hero-tagline").textContent = d.home.tagline;
+      document.getElementById("hero-welcome-msg").textContent = d.home.welcomeMessage;
+      document.getElementById("hero-profile-img").src = d.home.profilePicture;
+      document.getElementById("hero-status-pill").textContent = d.home.statusPill;
+
+      document.getElementById("about-headline").textContent = d.about.headline;
+      document.getElementById("about-paragraphs").innerHTML = d.about.paragraphs
+        .map((p) => `<p>${p}</p>`)
+        .join("");
+
+      document.getElementById("about-quick-facts").innerHTML = d.about.quickFacts
+        .map(
+          (item) => `
+          <li class="flex items-center justify-between border-b border-white/10 pb-2 last:border-none last:pb-0">
+            <span class="flex items-center gap-2.5 font-medium text-zinc-400">
+              <i class="fa-solid ${item.icon} text-red-500 w-4 text-center"></i>
+              ${item.label}
+            </span>
+            <span class="font-semibold text-white text-right">${item.value}</span>
+          </li>
+        `
+        )
+        .join("");
+
+      document.getElementById("about-values-tags").innerHTML = d.about.valuesAndPersonality
+        .map(
+          (val) => `
+          <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white/10 text-zinc-100 border border-white/15">
+            ${val}
+          </span>
+        `
+        )
+        .join("");
+
+      document.getElementById("hobbies-grid").innerHTML = d.hobbies
+        .map(
+          (hobby) => `
+          <article class="glass-card glass-card-hover overflow-hidden flex flex-col group">
+            <div class="h-48 overflow-hidden relative">
+              <img
+                src="${hobby.image}"
+                alt="${hobby.title}"
+                onerror="this.src='https://placehold.co/600x400/18181b/ffffff?text=${encodeURIComponent(hobby.title)}'"
+                class="w-full h-full object-cover mono-photo group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 left-3 w-10 h-10 rounded-full glass-pill !bg-zinc-950/80 flex items-center justify-center text-red-500 shadow">
+                <i class="fa-solid ${hobby.icon}"></i>
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="text-lg font-bold text-white mb-2">${hobby.title}</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">${hobby.description}</p>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      document.getElementById("favorites-grid").innerHTML = d.favorites
+        .map(
+          (fav) => `
+          <div class="glass-card p-5 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white/10 text-red-500 flex items-center justify-center shrink-0 border border-white/10">
+              <i class="fa-solid ${fav.icon}"></i>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400">${fav.category}</h4>
+              <p class="text-sm font-semibold text-white mt-1">${fav.value}</p>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("memories-list").innerHTML = d.memories
+        .map(
+          (mem, idx) => `
+          <article class="glass-card p-5 sm:p-8 group">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              <div class="lg:col-span-5 ${idx % 2 === 1 ? "lg:order-2" : ""}">
+                <div class="rounded-2xl overflow-hidden shadow-md aspect-[4/3] border border-white/10">
+                  <img
+                    src="${mem.image}"
+                    alt="${mem.title}"
+                    onerror="this.src='https://placehold.co/800x600/18181b/ffffff?text=Cherished+Memory'"
+                    class="w-full h-full object-cover mono-photo group-hover:scale-105 transition duration-500"
+                  />
+                </div>
+              </div>
+              <div class="lg:col-span-7 space-y-3 ${idx % 2 === 1 ? "lg:order-1" : ""}">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-red-600/20 text-red-400 border border-red-500/30">${mem.tag}</span>
+                  <span class="text-xs font-medium text-zinc-400">${mem.date}</span>
+                </div>
+                <h3 class="text-2xl font-bold text-white">${mem.title}</h3>
+                <p class="text-zinc-300 leading-relaxed text-sm sm:text-base">${mem.story}</p>
+                <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-zinc-200 font-medium">
+                  <i class="fa-solid fa-heart text-red-500 mr-1.5"></i> ${mem.meaning}
+                </div>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      document.getElementById("achievements-grid").innerHTML = d.achievements
+        .map(
+          (ach) => `
+          <div class="glass-card glass-card-hover p-6 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-white text-black flex items-center justify-center text-lg shrink-0 shadow-md">
+              <i class="fa-solid ${ach.icon}"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-red-400 bg-red-600/15 border border-red-500/25 px-2.5 py-0.5 rounded-full">${ach.year}</span>
+              <h3 class="text-lg font-bold text-white mt-1.5">${ach.title}</h3>
+              <p class="text-sm text-zinc-400 mt-1 leading-relaxed">${ach.description}</p>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("technical-skills-list").innerHTML = d.technicalSkills
+        .map(
+          (skill) => `
+          <div>
+            <div class="flex justify-between text-sm font-semibold text-zinc-200 mb-1.5">
+              <span>${skill.name}</span>
+              <span class="text-red-500">${skill.level}%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden p-0.5 border border-white/15">
+              <div class="h-full rounded-full bg-gradient-to-r from-zinc-400 via-white to-red-600 transition-all duration-1000" style="width: ${skill.level}%"></div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("talents-grid").innerHTML = d.talents
+        .map(
+          (tal) => `
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] transition">
+            <div class="w-9 h-9 rounded-xl bg-white/10 text-red-500 flex items-center justify-center mb-3">
+              <i class="fa-solid ${tal.icon}"></i>
+            </div>
+            <h4 class="font-bold text-white text-sm sm:text-base">${tal.name}</h4>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">${tal.desc}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("dream-career-title").textContent = d.dreams.careerTitle;
+      document.getElementById("dream-career-desc").textContent = d.dreams.careerDescription;
+
+      document.getElementById("goals-grid").innerHTML = d.dreams.goals
+        .map(
+          (goal) => `
+          <div class="p-6 rounded-2xl bg-white/[0.04] border border-white/10 space-y-3">
+            <h4 class="text-lg font-bold text-white flex items-center gap-2.5">
+              <i class="fa-solid ${goal.icon} text-red-500"></i>
+              ${goal.title}
+            </h4>
+            <ul class="space-y-2 text-sm text-zinc-300">
+              ${goal.items
+                .map(
+                  (li) => `
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-circle-check text-red-500 mt-1 text-xs"></i>
+                  <span>${li}</span>
+                </li>
+              `
+                )
+                .join("")}
+            </ul>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("gallery-grid").innerHTML = d.gallery
+        .map(
+          (photo, idx) => `
+          <button
+            type="button"
+            onclick="openLightbox(${idx})"
+            class="group relative rounded-2xl overflow-hidden glass-card p-1.5 text-left focus:outline-none focus:ring-2 focus:ring-red-500"
+          >
+            <div class="aspect-square rounded-xl overflow-hidden relative">
+              <img
+                src="${photo.url}"
+                alt="${photo.caption}"
+                onerror="this.src='https://placehold.co/600x600/18181b/ffffff?text=Photo+${idx + 1}'"
+                class="w-full h-full object-cover mono-photo group-hover:scale-110 transition duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3.5">
+                <p class="text-white text-xs sm:text-sm font-medium leading-snug">${photo.caption}</p>
+              </div>
+            </div>
+          </button>
+        `
+        )
+        .join("");
+
+      document.getElementById("contact-info-list").innerHTML = `
+        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-white/10 text-red-500 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <div class="overflow-hidden">
+            <p class="text-xs text-zinc-400 font-semibold">Gmail</p>
+            <a href="mailto:${d.contact.email}" class="text-sm font-bold text-white hover:text-red-500 truncate block transition">${d.contact.email}</a>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-white/10 text-red-500 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-phone"></i>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 font-semibold">Contact Number</p>
+            <a href="tel:${d.contact.phone.replace(/\s+/g, '')}" class="text-sm font-bold text-white hover:text-red-500 transition">${d.contact.phone}</a>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("social-links-list").innerHTML = d.contact.socials
+        .map(
+          (soc) => `
+          <a
+            href="${soc.url}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="${soc.name}"
+            class="w-11 h-11 rounded-full glass-pill flex items-center justify-center text-zinc-200 hover:text-white hover:bg-red-600 hover:border-red-600 hover:scale-110 transition shadow-sm"
+          >
+            <i class="${soc.icon} text-lg"></i>
+          </a>
+        `
+        )
+        .join("");
+
+      document.getElementById("music-song-title").textContent = d.music.songTitle;
+      document.getElementById("music-status-text").textContent = `Paused • ${d.music.artistName}`;
+    }
+
+    function initSakuraEffect() {
+      try {
+        if (typeof Sakura !== "undefined") {
+          new Sakura("#sakura-container", {
+            colors: [
+              {
+                gradientColorStart: "rgba(239, 68, 68, 0.92)",
+                gradientColorEnd: "rgba(153, 27, 27, 0.88)",
+                gradientColorDegree: 120
+              },
+              {
+                gradientColorStart: "rgba(220, 38, 38, 0.92)",
+                gradientColorEnd: "rgba(127, 29, 29, 0.88)",
+                gradientColorDegree: 120
+              }
+            ],
+            delay: 300,
+            fallSpeed: 1.15,
+            maxSize: 16,
+            minSize: 9
+          });
+          return;
+        }
+      } catch (err) {
+        console.warn("Sakura-JS fallback activated:", err);
+      }
+
+      const container = document.getElementById("sakura-container");
+      for (let i = 0; i < 26; i++) {
+        const petal = document.createElement("div");
+        petal.className = "custom-sakura-petal";
+        const size = Math.random() * 10 + 8;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size * 0.8}px`;
+        petal.style.left = `${Math.random() * 100}vw`;
+        petal.style.animationDuration = `${Math.random() * 7 + 7}s`;
+        petal.style.animationDelay = `${Math.random() * 8}s`;
+        container.appendChild(petal);
+      }
+    }
+
+    let isPlaying = false;
+    let isMuted = false;
+    let userManuallyPaused = false;
+    let synthLoop = null;
+    let polySynth = null;
+    const audioEl = document.getElementById("bg-audio-element");
+    const customAudioUrl = PORTFOLIO_DATA.music.audioUrl?.trim();
+
+    if (customAudioUrl) {
+      audioEl.src = customAudioUrl;
+    }
+
+    function updateMusicUI() {
+      const playIcon = document.getElementById("music-play-icon");
+      const muteIcon = document.getElementById("music-mute-icon");
+      const statusText = document.getElementById("music-status-text");
+      const eq = document.getElementById("music-equalizer");
+      const promptPill = document.getElementById("music-prompt-pill");
+
+      if (isPlaying) {
+        playIcon.className = "fa-solid fa-pause text-sm";
+        statusText.textContent = `Playing • ${PORTFOLIO_DATA.music.artistName}`;
+        eq.classList.add("eq-playing");
+        if (promptPill) promptPill.style.display = "none";
+      } else {
+        playIcon.className = "fa-solid fa-play text-sm ml-0.5";
+        statusText.textContent = `Paused • ${PORTFOLIO_DATA.music.artistName}`;
+        eq.classList.remove("eq-playing");
+      }
+
+      muteIcon.className = isMuted
+        ? "fa-solid fa-volume-xmark text-xs text-red-500"
+        : "fa-solid fa-volume-high text-xs";
+    }
+
+    async function startBuiltInSakuraMusic() {
+      if (typeof Tone === "undefined") return;
+      await Tone.start();
+
+      if (!polySynth) {
+        const reverb = new Tone.Reverb({ decay: 4, wet: 0.45 }).toDestination();
+        polySynth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: "sine" },
+          envelope: { attack: 0.6, decay: 0.8, sustain: 0.4, release: 2.2 }
+        }).connect(reverb);
+        polySynth.volume.value = -14;
+
+        const chords = [
+          ["D4", "F4", "A4", "E5"],
+          ["Bb3", "D4", "F4", "A4"],
+          ["G3", "Bb3", "D4", "F4"],
+          ["A3", "C#4", "E4", "G4"]
+        ];
+        let step = 0;
+
+        synthLoop = new Tone.Loop((time) => {
+          if (!isMuted && isPlaying) {
+            polySynth.triggerAttackRelease(chords[step % chords.length], "2n", time);
+          }
+          step++;
+        }, "2.2s");
+      }
+
+      if (Tone.Transport.state !== "started") {
+        Tone.Transport.start();
+      }
+      synthLoop.start(0);
+    }
+
+    function stopBuiltInSakuraMusic() {
+      if (polySynth) {
+        polySynth.releaseAll();
+      }
+      if (synthLoop) {
+        synthLoop.stop();
+      }
+      if (typeof Tone !== "undefined" && Tone.Transport) {
+        Tone.Transport.pause();
+      }
+    }
+
+    async function toggleMusicPlay(isManualClick = true) {
+      try {
+        if (!isPlaying) {
+          userManuallyPaused = false;
+          if (customAudioUrl) {
+            await audioEl.play();
+          } else {
+            await startBuiltInSakuraMusic();
+          }
+          isPlaying = true;
+        } else {
+          if (isManualClick) {
+            userManuallyPaused = true;
+          }
+          if (customAudioUrl) {
+            audioEl.pause();
+          } else {
+            stopBuiltInSakuraMusic();
+          }
+          isPlaying = false;
+        }
+        updateMusicUI();
+      } catch (err) {
+        console.warn("Audio playback waiting for user interaction:", err);
+      }
+    }
+
+    function toggleMusicMute() {
+      isMuted = !isMuted;
+      audioEl.muted = isMuted;
+      if (polySynth) {
+        polySynth.mute = isMuted;
+      }
+      updateMusicUI();
+    }
+
+    function setupAutoMusicUnlock() {
+      const unlockAudio = async (e) => {
+        if (e.target.closest("#music-widget")) return;
+        if (!isPlaying && !userManuallyPaused) {
+          await toggleMusicPlay(false);
+        }
+        document.removeEventListener("click", unlockAudio);
+        document.removeEventListener("touchstart", unlockAudio);
+      };
+
+      document.addEventListener("click", unlockAudio);
+      document.addEventListener("touchstart", unlockAudio);
+    }
+
+    function openLightbox(index) {
+      const photo = PORTFOLIO_DATA.gallery[index];
+      if (!photo) return;
+      document.getElementById("lightbox-img").src = photo.url;
+      document.getElementById("lightbox-caption").textContent = photo.caption;
+      document.getElementById("lightbox-modal").classList.remove("hidden");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox-modal").classList.add("hidden");
+    }
+
+    function showToast(title, desc) {
+      const toast = document.getElementById("toast-notification");
+      document.getElementById("toast-title").textContent = title;
+      document.getElementById("toast-desc").textContent = desc;
+      toast.classList.remove("translate-x-[150%]");
+      setTimeout(() => {
+        toast.classList.add("translate-x-[150%]");
+      }, 4000);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderPortfolio();
+      initSakuraEffect();
+      setupAutoMusicUnlock();
+
+      document.getElementById("music-toggle-btn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleMusicPlay(true);
+      });
+      document.getElementById("music-mute-btn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleMusicMute();
+      });
+      document.getElementById("music-prompt-pill").addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleMusicPlay(true);
+      });
+
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const mobileMenuIcon = document.getElementById("mobile-menu-icon");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        const isHidden = mobileMenu.classList.toggle("hidden");
+        mobileMenuIcon.className = isHidden ? "fa-solid fa-bars text-lg" : "fa-solid fa-xmark text-lg";
+      });
+
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          mobileMenuIcon.className = "fa-solid fa-bars text-lg";
+        });
+      });
+
+      document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+      document.getElementById("lightbox-modal").addEventListener("click", (e) => {
+        if (e.target.id === "lightbox-modal") closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      document.querySelectorAll(".reveal-section").forEach((sec) => observer.observe(sec));
+
+      function initInteractiveGlass() {
+        const attachGlassCursor = (el) => {
+          if (el.dataset.glassBound) return;
+          el.dataset.glassBound = "true";
+
+          el.addEventListener("mousemove", (e) => {
+            const rect = el.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            el.style.setProperty("--mouse-x", `${x}px`);
+            el.style.setProperty("--mouse-y", `${y}px`);
+
+            if (el.classList.contains("glass-card") && !el.closest("#lightbox-modal") && !el.closest("#music-widget")) {
+              const centerX = rect.width / 2;
+              const centerY = rect.height / 2;
+              const rotateX = ((y - centerY) / centerY) * -2.2;
+              const rotateY = ((x - centerX) / centerX) * 2.2;
+              const lift = el.classList.contains("glass-card-hover") ? " translateY(-5px)" : "";
+              el.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)${lift}`;
+            }
+          });
+
+          el.addEventListener("mouseleave", () => {
+            if (el.classList.contains("glass-card")) {
+              el.style.transform = "";
+            }
+          });
+        };
+
+        document.querySelectorAll(".glass-card, .glass-nav, .glass-pill").forEach(attachGlassCursor);
+      }
+
+      initInteractiveGlass();
+    });
+  </script>
+</body>
+</html>
